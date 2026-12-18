@@ -24,19 +24,18 @@ int plug_state = 0;
 float temp_limit = 30;
 float current_temp = 30;
 int alarm_state = 0;
-// <<< CHANGED (new block): buzzer on PE2
-
 
 
 int main(void){
   char buf[32];
   GPIO_PORTB_Init();
   UART1_Init();
+  Timer0_Init();
   GPIO_PORTA_Init();
   GPIO_PORTE_Init();
-  //GPIO_PORTF_Init();
   LM35_Init();
   SYSTICK_Init(1000);
+  
   while (1) {
     int idx = 0;
     __disable_irq();
