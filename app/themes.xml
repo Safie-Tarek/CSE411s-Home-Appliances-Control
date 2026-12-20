@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.HomeControl" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#2E9E5B</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
+
+    <style name="Theme.HomeControl" parent="Base.Theme.HomeControl" />
+</resources>

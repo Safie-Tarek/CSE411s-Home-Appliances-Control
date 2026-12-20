@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  REFERENCE LAYOUT. Use it only if you want a layout that matches the code exactly.
+  If you already have an activity_main.xml, you do NOT need to replace it:
+  the Status? button (btnStatus) and every other id already exist in your app.
+  The only optional change is the log title (see the tvLogTitle TextView below).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Connection row: status text + Connect/Disconnect button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvConnection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Not connected" />
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Connect" />
+    </LinearLayout>
+
+    <!-- Temperature + alarm label -->
+    <TextView
+        android:id="@+id/tvTemp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="-- °C"
+        android:textColor="#FFFFFF"
+        android:textSize="32sp" />
+
+    <TextView
+        android:id="@+id/tvAlarm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ALARM: temperature above limit"
+        android:textColor="#F87171"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvLimit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Alarm limit: -- °C" />
+
+    <!-- Door / Lamp / Plug states -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Door: " />
+        <TextView android:id="@+id/tvDoor" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="Lamp: " />
+        <TextView android:id="@+id/tvLamp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="Plug: " />
+        <TextView android:id="@+id/tvPlug" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" />
+    </LinearLayout>
+
+    <!-- Lamp buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnLampOn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Lamp ON" />
+        <Button android:id="@+id/btnLampOff" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Lamp OFF" />
+    </LinearLayout>
+
+    <!-- Plug buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnPlugOn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Plug ON" />
+        <Button android:id="@+id/btnPlugOff" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Plug OFF" />
+    </LinearLayout>
+
+    <!-- Alarm limit input -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etLimit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Limit (°C)"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnSetLimit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Set limit" />
+    </LinearLayout>
+
+    <!-- The Status? button: pressing it logs all component states -->
+    <Button
+        android:id="@+id/btnStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status?" />
+
+    <!-- Log header: title + Clear button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- OPTIONAL: renamed from "Door log" to "Event log" because the log now also holds status checks -->
+        <TextView
+            android:id="@+id/tvLogTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Event log"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnClearLog"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clear log" />
+    </LinearLayout>
+
+    <!-- The log list (fills the remaining space) and its "empty" message -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/lvLog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvLogEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="No events yet" />
+    </FrameLayout>
+</LinearLayout>
